@@ -73,6 +73,6 @@ If a map was once exported and should be imported later again for further mappin
 
 If the dynamic mapping was finished the map can be exported by calling:
 
-rosrun dynamic_mapping map_export [-f filename] [-g]
+_rosrun dynamic_mapping map_export [-f filename] [-g]_
 
 The file name can be chosen by using the option ''-f'' and the desired file name. The option ''-g'' exports the map without dynamic areas as grey valued map.
