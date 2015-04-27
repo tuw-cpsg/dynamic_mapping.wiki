@@ -15,9 +15,9 @@ A software module called ''dynamic mapping'', which is designed to gather and pr
 
 ## Catkin vs Rosmake
 
-In the ROS version I used a build system named ''catkin'' is used. With catkin, all catkin-modules are compiled by calling ''catkin_make''. In each module a ''CMakeLists.txt'' and a ''package.xml'' file must exist. How ''catkin'' works in detail is described in "catkin":http://www.ros.org/wiki/catkin.
+In the ROS version I used a build system named ''catkin'' is used. With catkin, all catkin-modules are compiled by calling ''catkin_make''. In each module a ''CMakeLists.txt'' and a ''package.xml'' file must exist. How ''catkin'' works in detail is described in [catkin](http://www.ros.org/wiki/catkin).
 
-In earlier versions of ROS, the build system ''rosmake'' was used. I also use some legacy modules in this project, which still use ''rosmake''. Each module has to be compiled on its own with command ''rosmake''. How ''rosmake'' works in detail is described in "rosmake":http://www.ros.org/wiki/rosmake.
+In earlier versions of ROS, the build system ''rosmake'' was used. I also use some legacy modules in this project, which still use ''rosmake''. Each module has to be compiled on its own with command ''rosmake''. How ''rosmake'' works in detail is described in [rosmake](http://www.ros.org/wiki/rosmake).
 
 The following packages respectively modules use ''catkin'':
 * dynamic_mapping
