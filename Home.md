@@ -11,7 +11,7 @@ A software module called ''dynamic mapping'', which is designed to gather and pr
 
 # Compiling and running dynamic mapping
 
-!dyn_map.png!
+![Dynamic Mapping in rviz](https://github.com/tuw-cpsg/dynamic_mapping/blob/master/images/dyn_map.png)
 
 ## Catkin vs Rosmake
 
