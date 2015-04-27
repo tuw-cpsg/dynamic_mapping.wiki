@@ -1,4 +1,4 @@
-h1. Dynamic mapping
+# Dynamic mapping
 
 Action planning of robots and autonomous vehicles is based on maps of their environment. These maps often only contain information about the static environment and ignore dynamic entities. 
 Information about dynamic entities, often moving objects, in the environment can help to improve action planning in robotics.
@@ -9,11 +9,11 @@ This project is all about gathering informations, evaluating these informations 
 A software module called ''dynamic mapping'', which is designed to gather and process probabilistic information and change rates about the dynamic environment was developed. This module in cooperation with other modules (all available at the git repository on this site) and a robotic software framework called "ROS":http://ros.org is able to perform dynamic mapping while autonomously driving to a certain destination. A small robot, equipped with a laser scanner which provides informations about the environment, was used to experimentally examine the behaviour of the dynamic mapping software module.
 
 
-h1. Compiling and running dynamic mapping
+# Compiling and running dynamic mapping
 
 !dyn_map.png!
 
-h2. Catkin vs Rosmake
+## Catkin vs Rosmake
 
 In the ROS version I used a build system named ''catkin'' is used. With catkin, all catkin-modules are compiled by calling ''catkin_make''. In each module a ''CMakeLists.txt'' and a ''package.xml'' file must exist. How ''catkin'' works in detail is described in "catkin":http://www.ros.org/wiki/catkin.
 
@@ -38,34 +38,34 @@ To Build the rosmake modules navigate into each one and call ''rosmake''.
 In the example of the LMS1xx package call:
 ''rosmake LMS1xx LMs1xx''
 
-h2. Running dynamic mapping
+## Running dynamic mapping
 
 I strongly recommend to run the different ROS modules on two different hosts. The robot on its own will get performance problems otherwise and a second computer is needed anyway if rviz is used. Because a screen is needed to visualize the rviz interface. As a requirement the two computers need to be connected over a WLAN connection. The following steps are needed to run the dynamic mapping including all necessary modules (the two hosts are named ''robot'' and ''pc''):
 
-# Run ''dynamic_mapping_robot.sh'' on robot
-# Run ''dynamic_mapping_pc.sh [-n] [-f filename]'' on pc
+1. Run ''dynamic_mapping_robot.sh'' on robot
+1. Run ''dynamic_mapping_pc.sh [-n] [-f filename]'' on pc
 
 Important is that we need to wait until ''dynamic_mapping_robot.sh'' has loaded all modules, thus the last module p2os_urdf was started before we run ''dynamic_mapping_pc.sh'' on pc.
 
 The script ''dynamic_mapping_robot.sh'' loads the following modules in the given order:
 
-# roscore (ROS core module)
-# RosAria (ROS robot drivers)
-# LMS1xx (Laser Scanner driver)
-# gmapping (SLAM module)
-# tf (static transform base_link to laser)
-# transform_broadcaster (transform between maps and update_area)
-# safety_navigation (safety module)
-# p2os_urdf (robot model)
+1. roscore (ROS core module)
+1. RosAria (ROS robot drivers)
+1. LMS1xx (Laser Scanner driver)
+1. gmapping (SLAM module)
+1. tf (static transform base_link to laser)
+1. transform_broadcaster (transform between maps and update_area)
+1. safety_navigation (safety module)
+1. p2os_urdf (robot model)
 
 Most of the modules have configuration parameters which can be used to change their behaviour. If this is required they can be added respectively changed directly in the script. This may be particularly interesting in case of the gmapping module, because there are various parameters which can be changed.
 
 The script ''dynamic_mapping_robot.sh'' loads the following modules in the given order:
 
-# rviz (roboter visualisation)
-# dynamic_mapping (import, export, processing dynamic maps)
-# keyboard_control (control the robot by keyboard) keyboard control is started if no argument was set
-# navigation stack (autonomous control) (navigation stack is started by argument ''-n'')
+1. rviz (roboter visualisation)
+1. dynamic_mapping (import, export, processing dynamic maps)
+1. keyboard_control (control the robot by keyboard) keyboard control is started if no argument was set
+1. navigation stack (autonomous control) (navigation stack is started by argument ''-n'')
 
 The user has the choice if he wants to use the keyboard control module or the navigation stack. Only use one of them can be used simultaneously. The script ''dynamic_mapping_robot.sh'' is called without any parameters to start the keyboard control module or with parameter ''dynamic_mapping_robot.sh -n'' to start the navigation stack.
 
